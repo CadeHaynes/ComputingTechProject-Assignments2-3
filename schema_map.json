@@ -1,0 +1,38 @@
+{
+  "Abdallah Wagih Ibrahim-Spam.Ham Emails.csv": {
+    "text_from": "Message",
+    "label_from": "Category",
+    "label_rules": { "spam": 1, "ham": 0 }
+  },
+  "Faisal Qureshi-spam email.csv": {
+    "text_from": "Message",
+    "label_from": "Category",
+    "label_rules": { "spam": 1, "ham": 0 }
+  },
+  "Esther Kim-SMS Spam Collection Dataset.csv": {
+    "text_from": "v2",
+    "label_from": "v1",
+    "drop": ["Unnamed: 2", "Unnamed: 3", "Unnamed: 4"],
+    "label_rules": { "spam": 1, "ham": 0 }
+  },
+  "REORGANISE-Hakan Ozler-Spam or Not Spam Dataset.csv": {
+    "text_from": "email",
+    "label_from": "label",
+    "numeric_label": true
+  },
+  "REORGANISE-Swinburne-Assignment dataset.csv": {
+    "text_from": "text",
+    "label_from": "spam",
+    "numeric_label": true
+  },
+  "Venkatesh Garnepudi-Spam Mails Dataset.csv": {
+    "text_from": "text",
+    "label_from": "label_num",
+    "numeric_label": true
+  },
+
+  
+  "REORGANISE-Balaka Biswas-Email Spam Classification Dataset.csv": {
+    "exclude": true
+  }
+}
