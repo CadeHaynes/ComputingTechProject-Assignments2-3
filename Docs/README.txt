@@ -4,6 +4,8 @@ Please follow these steps:
 
 2) Ensure you run DataProcessingScript.py as an administrator. 
 
+2) If you're running the script from the terminal, please ensure you 'CD' into the directory first.
+
 Result:
 
 It'll generate two folders:
