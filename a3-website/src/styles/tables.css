@@ -1,0 +1,10 @@
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { border: 1px solid var(--border); padding: 8px; }
+.table th { background: #101a36; text-align: left; }
+
+/* Synchronized tables (Summary + Per-File) */
+.table.sync { table-layout: fixed; font-size: 13.5px; }
+.table.sync thead th, .table.sync tbody td {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;
+}
+.table.sync tbody tr.fixed-row { height: 56px; }

@@ -1,0 +1,27 @@
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: #0a1122;
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.icon-btn { background: none; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; cursor: pointer; }
+
+.nav { display: flex; align-items: center; gap: 12px; }
+.nav a { color: var(--text); text-decoration: none; margin-left: 16px; opacity: .9; }
+.nav a:hover { opacity: 1; }
+
+.nav .nav-item.dropdown { position: relative; }
+.linklike { background: transparent; border: none; color: var(--text); cursor: pointer; font: inherit; }
+.dropdown-menu {
+  position: absolute; top: 100%; left: 0;
+  background: #0a1122; border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px; min-width: 220px; display: none; z-index: 50;
+}
+.nav-item.dropdown:hover .dropdown-menu { display: grid; gap: 6px; }
+.dropdown-menu a, .dropdown-menu button {
+  background: none; border: none; color: var(--text);
+  text-align: left; padding: 6px 8px; cursor: pointer; text-decoration: none;
+}
+.dropdown-menu a:hover, .dropdown-menu button:hover { background: var(--surface-hover); }
+.dropdown-menu .menu-label { color: var(--muted); font-size: 12px; margin: 4px 0 2px; }

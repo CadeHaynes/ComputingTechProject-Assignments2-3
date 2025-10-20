@@ -1,0 +1,4 @@
+.card-list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+.card-title { font-weight: 600; margin-bottom: 8px; }
+.list { margin: 0; padding-left: 18px; }

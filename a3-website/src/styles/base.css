@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+}
+.app-shell { min-height: 100%; display: flex; flex-direction: column; }
+.main { padding: 24px 16px; min-height: calc(100vh - 60px); }
+.page { max-width: 900px; margin: 0 auto; }          /* default pages */
+.page--report { max-width: 1280px; margin: 0 auto; }  /* wider reports */

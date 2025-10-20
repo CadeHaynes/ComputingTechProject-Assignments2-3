@@ -1,0 +1,3 @@
+.result-item { border:1px solid var(--border); border-radius: 12px; padding:10px; background: var(--surface); }
+.result-title { font-weight:600; margin-bottom:4px; }
+.result-text { color: var(--muted); }

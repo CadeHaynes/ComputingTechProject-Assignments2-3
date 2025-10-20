@@ -1,0 +1,16 @@
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  min-height: 340px;            
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: var(--surface);
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.dropzone.over { background: var(--surface-hover); border-color: var(--primary); }
+.dz-content h3 { margin: 8px 0 4px; }
+.dz-content p { margin: 0 0 12px; color: var(--muted); }
+.dz-icon { font-size: 40px; }
