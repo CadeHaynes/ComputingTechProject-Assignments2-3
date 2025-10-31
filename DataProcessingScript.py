@@ -196,6 +196,11 @@ def plot_class_balance(df: pd.DataFrame):
     plt.savefig(OUT_DIR / "class_balance.png", dpi=150)
     plt.close()
 
+#Removes the lambda from the pipeline to help with pkl file generation (Assignment 3)
+def meta_columns(X):
+    meta_cols = ["n_caps","n_exclaim","n_digits","n_urls","text_len","token_len"]
+    return X[meta_cols]
+
 #Recreatable pipeline for reproducibility 
 def make_pipeline():
     #Defines the text feature extractor
@@ -210,7 +215,7 @@ def make_pipeline():
             ("text", text_vec[1], "text"),
             #building a smaller inner pipeline based on the meta deta columns
             ("meta", Pipeline([
-                 ("sel", FunctionTransformer(lambda X: X[meta_cols], validate=False)),
+                 ("sel", FunctionTransformer(meta_columns, validate=False)),
                  ("sc", StandardScaler(with_mean=False))
             ]), meta_cols)
             #Ignores other columns not used

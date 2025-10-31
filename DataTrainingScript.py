@@ -1,4 +1,5 @@
 # imports here
+import joblib
 import pandas as pd
 from scipy.special import expit
 from sklearn.linear_model import LinearRegression
@@ -36,6 +37,7 @@ if (regression):
 else:
     model = make_pipeline()
 model.fit(x_train, y_train)
+joblib.dump(model, OUT_DIR / "model.pkl")
 
 # predictions
 pred = model.predict(x_test)
