@@ -16,6 +16,7 @@ export default function Home() {
   const removeFromQueue = (idx) => setQueue((q) => q.filter((_, i) => i !== idx));
   const clearQueue = () => setQueue([]);
 
+  /*
   const handleAnalyse = () => {
     const summaries = [];
     if (queue.length) {
@@ -26,6 +27,69 @@ export default function Home() {
     }
     setResults(summaries);
   };
+  */
+
+  const handleAnalyse = async () => {
+    const summaries = [];
+
+    // FILE ANALYSIS
+    if (queue.length) {
+      for (const file of queue)
+        try {
+          const text = await file.text();
+
+          // COMMUNICATE WITH BACKEND
+          const response = await fetch("http://localhost:5000/api/scan-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: text }), 
+          });
+
+          const result = await response.json();
+
+          summaries.push({
+            title: `File: ${file.name}`, 
+            summary: `Label: ${result.label === 1 ? "Spam" : "Ham"} (Score: ${result.score.toFixed(2)})`, 
+          });
+        } catch (error) {
+
+          // ERROR MESSAGE FOR FILE ANALYSIS
+          summaries.push({
+            title: `File: ${file.name}`, 
+            summary: `Error: ${error.message}`, 
+          })
+        }
+    }
+
+    // STRING ANALYSIS
+    if (pastedText.trim()) {
+      try {
+        // COMMUNICATE WITH BACKEND
+          const response = await fetch("http://localhost:5000/api/scan-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: pastedText }), 
+          });
+
+          const result = await response.json();
+
+          summaries.push({
+            title: `Text input`, 
+            summary: `Label: ${result.label === 1 ? "Spam" : "Ham"} (Score: ${result.score.toFixed(2)})`, 
+          });
+      } catch (error) {
+
+        // ERROR MESSAGE FOR STRING ANALYSIS
+        summaries.push({
+          title: `Text input`, 
+          summary: `Error: ${error.message}`, 
+        })
+      }
+    }
+
+    // SET RESULTS
+    setResults(summaries);
+  }
 
   const handleReset = () => {
     setQueue([]);
