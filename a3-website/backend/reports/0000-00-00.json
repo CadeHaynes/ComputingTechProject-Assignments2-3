@@ -1,0 +1,32 @@
+[
+  {
+    "email": "AAAA",
+    "label": 0,
+    "score": 0.12205106666847265,
+    "timestamp": "2025-11-03T18:01:52.894431"
+  },
+  {
+    "email": "I want your MONEY!!!!",
+    "label": 1,
+    "score": 0.9668664605979602,
+    "timestamp": "2025-11-03T18:21:32.243283"
+  },
+  {
+    "email": "You've won $1,000,000! Click here to claim now.",
+    "label": 1,
+    "score": 0.9761534593729679,
+    "timestamp": "2025-11-03T18:26:03.221189"
+  },
+  {
+    "email": "Hey Steve, have you got those reports done yet? They're due on the Friday.\r\nThanks, \r\nBob Bobbington",
+    "label": 0,
+    "score": 0.016140120650037736,
+    "timestamp": "2025-11-03T18:26:03.231862"
+  },
+  {
+    "email": "Text entry email. Hi, I am an email!",
+    "label": 1,
+    "score": 0.6672472802269759,
+    "timestamp": "2025-11-03T18:26:03.248666"
+  }
+]

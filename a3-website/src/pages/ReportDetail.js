@@ -1,54 +1,50 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-
-// Map button to severity priority order
-const orderFor = (base) => {
-  switch (base) {
-    case "critical": return ["Critical", "Warning", "Info"];
-    case "warning":  return ["Warning", "Critical", "Info"];
-    case "info":     return ["Info", "Critical", "Warning"];
-    default:         return ["Critical", "Warning", "Info"];
-  }
-};
 
 export default function ReportDetail() {
   const { reportId = "RPT-EXAMPLE" } = useParams();
-  const [sortBase, setSortBase] = useState("critical"); // default sort
+  const [predictions, setPredictions] = useState([]);
+  const [sortBy, setSortBy] = useState("spam"); // default sort by score
 
-  //  Dummy data 
-  const summaryRows = useMemo(() => ([
-    { severity: "Critical",  rule: "Malware Signature",   category: "Security",   file: "Invoice.pdf",     location: "Pg.1",   notes: "Malware Detected" },
-    { severity: "Critical",  rule: "Ransomware",          category: "Security",   file: "Q2 Results.xls",  location: "Cell C3",notes: "Behaviour detected" },
-    { severity: "Warning",   rule: "Phishing Email",      category: "Privacy",    file: "Contract.pdf",    location: "Pg.3",   notes: "Suspicious sender" },
-    { severity: "Warning",   rule: "Executable Content",  category: "Security",   file: "Sales.zip",       location: "Sales.exe", notes: "Executable found" },
-    { severity: "Info",      rule: "Sensitive Keyword",   category: "Compliance", file: "Notes.txt",       location: "Pg.1, L.2", notes: "Vulgar language" },
-    { severity: "Info",      rule: "Unsupported Format",  category: "Quality",    file: "Photo.tiff",      location: "N/A",    notes: "Convert first" },
-  ]), []);
+  useEffect(() => {
+    async function fetchPredictions() {
+      try {
+        const response = await fetch(`http://localhost:5000/api/reports/${reportId}`);
+        const data = await response.json();
+        setPredictions(data.predictions || []);
+      } catch (error) {
+        console.error("Failed to fetch report: ", error)
+      }
+    }
 
-  const perFileRows = useMemo(() => ([
-    { severity: "Critical", file: "Invoice.pdf",     rule: "Malware Signature",    indicators: "JS hash; Trojan.PDFDropper.A", confidence: "98%", action: "Quarantined & blocked",  impact: "System Compromise" },
-    { severity: "Critical", file: "Q2 Results.xls",  rule: "Ransomware",           indicators: "Suspicious VBA macros",        confidence: "96%", action: "Blocked / macros removed", impact: "Ransomware behaviour" },
-    { severity: "Warning",  file: "Contract.pdf",    rule: "Phishing Email",       indicators: "Suspicious domain",            confidence: "82%", action: "Flagged & quarantined",    impact: "Phishing attempt" },
-    { severity: "Warning",  file: "Sales.zip",       rule: "Executable Content",   indicators: "Archive inspection found exe", confidence: "88%", action: "Quarantine pending",       impact: "Admin review" },
-    { severity: "Info",     file: "Notes.txt",       rule: "Sensitive Keyword",    indicators: "Matched vulgar list",          confidence: "74%", action: "Send for review",          impact: "Policy breach" },
-    { severity: "Info",     file: "Photo.tiff",      rule: "Unsupported Format",   indicators: "TIFF not allowed",             confidence: "100%",action: "Convert to PNG",           impact: "None" },
-  ]), []);
+    fetchPredictions();
+  }, [reportId]);
 
-  // Sorting applied to  tables 
-  const sortedSummary = useMemo(() => {
-    const priority = orderFor(sortBase);
-    const rank = (sev) => priority.indexOf(sev);
-    return [...summaryRows].sort((a, b) => rank(a.severity) - rank(b.severity));
-  }, [summaryRows, sortBase]);
+  // Sorting predictions
+  const sortedPredictions = useMemo(() => {
+    if (sortBy === "spam") {
+      return [...predictions].sort((a, b) => b.score - a.score);
+    } else if (sortBy === "ham") {
+      return [...predictions].sort((a, b) => a.score - b.score);
+    }
+    return predictions;
+  }, [sortBy, predictions]);
 
-  const sortedDetails = useMemo(() => {
-    const priority = orderFor(sortBase);
-    const rank = (sev) => priority.indexOf(sev);
-    return [...perFileRows].sort((a, b) => rank(a.severity) - rank(b.severity));
-  }, [perFileRows, sortBase]);
+  // Compute summary stats
+  const spamCount = predictions.filter(p => p.label === 1).length;
+  const hamCount = predictions.filter(p => p.label === 0).length;
+  
+  // Converts average to percentage
+  const meterWidth = useMemo(() => {
+    const avg = predictions.length
+      ? predictions.reduce((sum, p) => sum + Number(p.score), 0) / predictions.length
+      : 0;
+    return Math.round(avg * 100);
+  }, [predictions]);
 
   return (
     <div className="page page--report">
+      {/* Header */}
       <div className="report-header">
         <h1 className="report-title">Analysis Report</h1>
         <div className="report-actions">
@@ -57,121 +53,81 @@ export default function ReportDetail() {
         </div>
       </div>
 
-      {/* Top stats + risk meter */}
+      {/* Summary Stats */}
       <div className="report-grid">
         <section className="panel">
-          <div className="panel-title">Report Generation date and time</div>
+          <div className="panel-title">Summary</div>
           <div className="stats-row">
-            <div className="stat"><div className="stat-label">Files Scanned</div><div className="stat-value">X</div></div>
-            <div className="stat"><div className="stat-label">Total Size</div><div className="stat-value">X</div></div>
-            <div className="stat"><div className="stat-label">Processing Time</div><div className="stat-value">X</div></div>
-            <div className="stat"><div className="stat-label">Overall Risk 0–100</div><div className="stat-value">X</div></div>
+            <div className="stat">
+              <div className="stat-label">Total Predictions</div>
+              <div className="stat-value">{predictions.length}</div>
+            </div>
+            <div className="stat">
+              <div className="stat-label">Spam Count</div>
+              <div className="stat-value">{spamCount}</div>
+            </div>
+            <div className="stat">
+              <div className="stat-label">Ham Count</div>
+              <div className="stat-value">{hamCount}</div>
+            </div>
           </div>
         </section>
 
         <section className="panel">
           <div className="panel-title">Risk Meter</div>
           <div className="risk-meter">
-            <div className="risk-fill" style={{ width: "76%" }} />
+            <div className="risk-fill" style={{ width: `${meterWidth}%` }} />
           </div>
         </section>
       </div>
 
-      {/* Sorting buttons (Critical, Warning and Info) */}
-      <section className="legend-row">
+      {/* Sorting Buttons */}
+      <section className="legend-row" style={{ marginTop: 16 }}>
         <button
-          className={`legend critical ${sortBase === "critical" ? "active" : ""}`}
-          onClick={() => setSortBase("critical")}
+          className={`legend ${sortBy === "spam" ? "active" : ""}`}
+          onClick={() => setSortBy("spam")}
         >
-          Critical
+          Sort Spam First
         </button>
         <button
-          className={`legend warning ${sortBase === "warning" ? "active" : ""}`}
-          onClick={() => setSortBase("warning")}
+          className={`legend ${sortBy === "ham" ? "active" : ""}`}
+          onClick={() => setSortBy("ham")}
         >
-          Warning
-        </button>
-        <button
-          className={`legend info ${sortBase === "info" ? "active" : ""}`}
-          onClick={() => setSortBase("info")}
-        >
-          Info
+          Sort Ham First
         </button>
       </section>
 
-      {/* Tables */}
-      <div className="tables-grid">
-        {/* Summary */}
-        <section className="panel">
-          <div className="panel-title">Summary</div>
-          <table className="table sync">
-            {/* Matched column widths */}
-            <colgroup>
-              <col style={{ width: "12%" }} />  {/* Severity */}
-              <col style={{ width: "18%" }} />  {/* Rule */}
-              <col style={{ width: "14%" }} />  {/* Category */}
-              <col style={{ width: "16%" }} />  {/* File */}
-              <col style={{ width: "12%" }} />  {/* Location */}
-              <col style={{ width: "28%" }} />  {/* Notes */}
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Severity</th><th>Rule</th><th>Category</th>
-                <th>File</th><th>Location</th><th>Notes</th>
+      {/* Predictions Table */}
+      <section className="panel" style={{ marginTop: 16 }}>
+        <div className="panel-title">Stored Predictions</div>
+        <table className="table">
+          <colgroup>
+            <col style={{ width: "50%" }} />
+            <col style={{ width: "25%" }} />
+            <col style={{ width: "25%" }} />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Email Snippet</th>
+              <th>Label</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sortedPredictions.map((p, i) => (
+              <tr key={i}>
+                <td>{p.email}</td>
+                <td>{p.label === 1 ? "Spam" : "Ham"}</td>
+                <td>{p.score.toFixed(2)}</td>
               </tr>
-            </thead>
-            <tbody>
-              {sortedSummary.map((row, i) => (
-                <tr key={i} className="fixed-row">
-                  <td>{row.severity}</td>
-                  <td>{row.rule}</td>
-                  <td>{row.category}</td>
-                  <td>{row.file}</td>
-                  <td>{row.location}</td>
-                  <td>{row.notes}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
+            ))}
+          </tbody>
+        </table>
+      </section>
 
-        {/* Per-File Details  */}
-        <section className="panel">
-          <div className="panel-title">Per-File Details</div>
-          <table className="table sync">
-            {/* Matched column widths */}
-            <colgroup>
-              <col style={{ width: "16%" }} />  {/* File */}
-              <col style={{ width: "18%" }} />  {/* Rule */}
-              <col style={{ width: "28%" }} />  {/* Indicators */}
-              <col style={{ width: "10%" }} />  {/* Confidence */}
-              <col style={{ width: "16%" }} />  {/* Action Taken */}
-              <col style={{ width: "12%" }} />  {/* User Impact */}
-            </colgroup>
-            <thead>
-              <tr>
-                <th>File</th><th>Rule</th><th>Indicators</th>
-                <th>Confidence</th><th>Action Taken</th><th>User Impact</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sortedDetails.map((row, i) => (
-                <tr key={i} className="fixed-row">
-                  <td>{row.file}</td>
-                  <td>{row.rule}</td>
-                  <td>{row.indicators}</td>
-                  <td>{row.confidence}</td>
-                  <td>{row.action}</td>
-                  <td>{row.impact}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      </div>
-
+      {/* Footer */}
       <div className="muted" style={{ marginTop: 12 }}>
-        Showing dummy data for <strong>{reportId}</strong>. Sorted by: <strong>{orderFor(sortBase).join(" → ")}</strong>.
+        Showing dummy data for <strong>{reportId}</strong>. Sorted by: <strong>{sortBy}</strong>.
       </div>
     </div>
   );

@@ -16,19 +16,6 @@ export default function Home() {
   const removeFromQueue = (idx) => setQueue((q) => q.filter((_, i) => i !== idx));
   const clearQueue = () => setQueue([]);
 
-  /*
-  const handleAnalyse = () => {
-    const summaries = [];
-    if (queue.length) {
-      summaries.push({ title: `${queue.length} file(s) analysed`, summary: "Stub analysis complete. Replace with API." });
-    }
-    if (pastedText.trim()) {
-      summaries.push({ title: "Text input analysed", summary: `${Math.min(pastedText.length, 80)} chars processed... (stub)` });
-    }
-    setResults(summaries);
-  };
-  */
-
   const handleAnalyse = async () => {
     const summaries = [];
 

@@ -36,8 +36,9 @@ export default function App() {
         <nav className="nav">
           <Link to="/">Home</Link>
           <Link to="/about">About</Link>
+          <Link to="/reports">Reports</Link>
 
-          <div className="nav-item dropdown">
+          {/* <div className="nav-item dropdown">
             <button className="linklike">Reports ▾</button>
             <div className="dropdown-menu">
               <Link to="/reports">All Reports</Link>
@@ -48,7 +49,7 @@ export default function App() {
                 </button>
               ))}
             </div>
-          </div>
+          </div> */}
         </nav>
       </header>
 
@@ -61,9 +62,10 @@ export default function App() {
         <ul className="drawer-list">
           <li><Link to="/" onClick={() => setDrawerOpen(false)}>Home</Link></li>
           <li><Link to="/about" onClick={() => setDrawerOpen(false)}>About</Link></li>
+          <li><Link to="/reports" onClick={() => setDrawerOpen(false)}>Reports</Link></li>
 
           {/* Drawer item with hover submenu */}
-          <li className="drawer-dropdown">
+          {/* <li className="drawer-dropdown">
             <span className="drawer-link">Reports ▸</span>
             <ul className="drawer-submenu">
               <li><Link to="/reports" onClick={() => setDrawerOpen(false)}>All Reports</Link></li>
@@ -74,7 +76,7 @@ export default function App() {
                 </li>
               ))}
             </ul>
-          </li>
+          </li> */}
         </ul>
       </aside>
       {drawerOpen && <div className="backdrop" onClick={() => setDrawerOpen(false)} />}
