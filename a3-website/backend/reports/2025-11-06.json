@@ -1,0 +1,38 @@
+[
+  {
+    "email": "You've won $1,000,000! Click here to claim now.",
+    "label": 1,
+    "score": 0.9761534593729679,
+    "timestamp": "2025-11-06T14:49:43.624368"
+  },
+  {
+    "email": "Hey Steve, have you got those reports done yet? They're due on the Friday.\r\nThanks, \r\nBob Bobbington",
+    "label": 0,
+    "score": 0.016140120650037736,
+    "timestamp": "2025-11-06T14:49:43.631885"
+  },
+  {
+    "email": "Among us :)",
+    "label": 0,
+    "score": 0.427117027088794,
+    "timestamp": "2025-11-06T14:49:43.644346"
+  },
+  {
+    "email": "You've won $1,000,000! Click here to claim now.",
+    "label": 1,
+    "score": 0.9761534593729679,
+    "timestamp": "2025-11-06T14:53:09.693581"
+  },
+  {
+    "email": "Hey Steve, have you got those reports done yet? They're due on the Friday.\r\nThanks, \r\nBob Bobbington",
+    "label": 0,
+    "score": 0.016140120650037736,
+    "timestamp": "2025-11-06T14:53:09.700951"
+  },
+  {
+    "email": "abcdefg",
+    "label": 0,
+    "score": 0.12249480730002983,
+    "timestamp": "2025-11-06T14:53:09.716266"
+  }
+]

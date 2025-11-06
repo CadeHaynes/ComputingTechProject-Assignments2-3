@@ -21,7 +21,18 @@ export default function Home() {
 
     // FILE ANALYSIS
     if (queue.length) {
-      for (const file of queue)
+      for (const file of queue) {
+
+        // CHECKS IF THE FILE IS A TXT FILE, RETURNING AN ERROR IF THE FILE IS NOT
+        if (!file.name.toLowerCase().endsWith('.txt')) {
+          summaries.push({
+            title: `File: ${file.name}`,
+            summary: "Error: Unsupported file type. Only .txt files are allowed."
+          });
+
+          continue;
+        }
+
         try {
           const text = await file.text();
 
@@ -46,6 +57,7 @@ export default function Home() {
             summary: `Error: ${error.message}`, 
           })
         }
+      }
     }
 
     // STRING ANALYSIS
