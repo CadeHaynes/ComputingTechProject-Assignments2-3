@@ -1,8 +1,20 @@
 [
   {
-    "email": "test",
+    "email": "You've won $1,000,000! Click here to claim now.",
+    "label": 1,
+    "score": 0.9761534593729679,
+    "timestamp": "2025-11-03T20:11:52.423916"
+  },
+  {
+    "email": "Hey Steve, have you got those reports done yet? They're due on the Friday.\r\nThanks, \r\nBob Bobbington",
     "label": 0,
-    "score": 0.08960332996641984,
-    "timestamp": "2025-11-03T18:31:36.957332"
+    "score": 0.016140120650037736,
+    "timestamp": "2025-11-03T20:11:52.432439"
+  },
+  {
+    "email": "Test email input here",
+    "label": 0,
+    "score": 0.4000384323377235,
+    "timestamp": "2025-11-03T20:11:52.446278"
   }
 ]
