@@ -1,3 +1,15 @@
+DEPENDENCIES:
+
+* FastAPI
+* Uvicorn
+* Pydantic
+* NumPy
+* Pandas
+* PathLib
+* Scikit Learn
+
+
+
 LAUNCHING THE WEB PAGE:
 
 Step 1:
@@ -33,7 +45,7 @@ This will run the Flask backend
 
 SCANNING EMAILS:
 
-Step 1 (Starting from Home Page): 
+Step 1 (Starting from Home Page):
 
 Drag \& drop any number of .txt files into the file window (optional).
 
@@ -41,7 +53,7 @@ Drag \& drop any number of .txt files into the file window (optional).
 
 
 
-Step 2: 
+Step 2:
 
 Type anything into the text window (optional).
 
