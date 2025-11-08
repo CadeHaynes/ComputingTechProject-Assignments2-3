@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Routes, Route, Link, useNavigate } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Reports from "./pages/Reports";
+import ReportsWithDashboard from "./pages/ReportsWithDashboard";
 import ReportDetail from "./pages/ReportDetail";
 
 const RECENT_REPORTS = [
@@ -85,7 +85,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/reports" element={<Reports recent={RECENT_REPORTS} />} />
+          <Route path="/reports" element={<ReportsWithDashboard recent={RECENT_REPORTS} />} />
           <Route path="/reports/:reportId" element={<ReportDetail />} />
         </Routes>
       </main>
