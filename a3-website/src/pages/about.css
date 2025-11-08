@@ -1,0 +1,215 @@
+/* --- ABOUT PAGE STYLES --- */
+
+.about-container {
+  padding: 40px 20px;
+  background: linear-gradient(145deg, #0a1122, #0f172a);
+  color: #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.about-container h2 {
+  text-align: center;
+  font-size: 28px;
+  color: #60a5fa;
+  margin-bottom: 30px;
+}
+
+.about-section {
+  margin-bottom: 40px;
+}
+
+.about-section h3 {
+  font-size: 20px;
+  color: #93c5fd;
+  margin-bottom: 10px;
+}
+
+.about-section p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.about-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-section li {
+  background: rgba(59, 130, 246, 0.1);
+  border-left: 3px solid #3b82f6;
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.about-section li:hover {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+/* --- Centered Section Titles --- */
+.section-title-center {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 25px;
+  font-size: 22px;
+  color: #93c5fd;
+}
+
+/* --- Tech Stack Boxes --- */
+.tech-stack-boxes.side-by-side {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.tech-box {
+  flex: 1;
+  min-width: 300px;
+  background: linear-gradient(135deg, #0a1122, #101a36);
+  color: #e5e7eb;
+  border: 1px solid #26334d;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.tech-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+.tech-box h4 {
+  font-size: 18px;
+  color: #60a5fa;
+  text-align: center;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 6px;
+}
+
+.tech-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tech-box li {
+  padding: 8px 0;
+  font-size: 14px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tech-box li:last-child {
+  border-bottom: none;
+}
+
+/* --- Team Members --- */
+.team-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.team-member {
+  flex: 1 1 280px;
+  background: #101a36;
+  border: 1px solid #26334d;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+}
+
+.centered-content {
+  text-align: center;
+}
+
+.team-member h4 {
+  color: #60a5fa;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.role {
+  color: #93c5fd;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.bio {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* --- Contact Section --- */
+.contact-section {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.contact-emails {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.contact-emails a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-style: italic;
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+.contact-emails a:hover {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+/* --- Animation --- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: sectionFade 0.8s ease forwards;
+}
+
+@keyframes sectionFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .tech-stack-boxes.side-by-side {
+    flex-direction: column;
+    align-items: center;
+  }
+  .tech-box {
+    max-width: 90%;
+    text-align: center;
+  }
+  .team-members {
+    flex-direction: column;
+    align-items: center;
+  }
+}
