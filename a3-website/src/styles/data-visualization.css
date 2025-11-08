@@ -563,3 +563,77 @@ svg {
 .histogram-container svg {
   overflow: visible;
 }
+
+/* --- Export Buttons --- */
+.export-buttons {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.export-btn {
+  background: linear-gradient(135deg, #08285b, #081d4b);
+  border: none;
+  color: #fff;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(18, 59, 125, 0.4);
+  transition: all 0.3s ease;
+}
+
+.export-btn:hover {
+  background: linear-gradient(135deg, #7b9bc3, #03132d);
+  transform: translateY(-2px);
+}
+
+/* Prevent export button from affecting chart sizing */
+.pie-chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pie-chart-container canvas {
+  max-width: 100%;
+  height: auto !important;
+  margin-bottom: 8px;
+}
+
+.pie-chart-container .export-buttons {
+  margin-top: 0;
+  padding-top: 4px;
+}
+
+.export-btn:hover {
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.5);
+}
+
+/* --- Fix export button alignment under line chart --- */
+.timeseries-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeseries-container canvas {
+  margin-bottom: 4px !important; /* bring button closer to chart */
+}
+
+.timeseries-container .export-buttons {
+  margin-top: 2px !important; /* reduce extra spacing */
+}
+
+/* Gridline Styling for Histogram */
+.x-grid line,
+.y-grid line {
+  stroke-dasharray: 2, 2;     /* dotted look */
+  stroke-width: 0.8;
+}
+
+.x-grid path,
+.y-grid path {
+  display: none;              /* hides the grid border line */
+}
