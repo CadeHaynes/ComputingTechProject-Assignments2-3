@@ -769,9 +769,39 @@ const DataVisualizationDashboard = ({ reportData = [] }) => {
         )}
 
         {activeTab === 'confidence' && (
-          <div className="tab-content confidence-content">
-            {processedData.confidenceScores.length > 0 ? (
+        <div className="tab-content confidence-content">
+          {processedData.confidenceScores.length > 0 ? (
+            <>
+              {/* Histogram */}
               <ConfidenceHistogramD3 data={processedData.confidenceScores} />
+
+              {/* Confidence Score Range Box */}
+                <div className="confidence-header">
+                  <div className="confidence-info">
+                    <h3>Confidence Score Range</h3>
+                    <div className="confidence-scale">
+                      <span className="scale-item">
+                        <strong>0.0</strong>
+                        <br />
+                        Legitimate
+                      </span>
+                      <span className="scale-item">
+                        <strong>0.5</strong>
+                        <br />
+                        Uncertain
+                      </span>
+                      <span className="scale-item">
+                        <strong>1.0</strong>
+                        <br />
+                        Spam
+                      </span>
+                    </div>
+                  </div>
+                  <p className="confidence-hint">
+                    Adjust sliders above to filter emails by confidence
+                  </p>
+                </div>
+              </>
             ) : (
               <div className="empty-state">
                 <p>No data available for confidence analysis</p>
@@ -779,6 +809,7 @@ const DataVisualizationDashboard = ({ reportData = [] }) => {
             )}
           </div>
         )}
+
 
         {activeTab === 'trends' && (
           <div className="tab-content trends-content">
