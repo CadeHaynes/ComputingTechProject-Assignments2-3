@@ -1,4 +1,4 @@
-DEPENDENCIES:
+<img width="468" height="638" alt="image" src="https://github.com/user-attachments/assets/7ad1dca0-5592-4420-9345-a58894a51545" />DEPENDENCIES:
 
 * FastAPI
 * Uvicorn
@@ -7,6 +7,8 @@ DEPENDENCIES:
 * Pandas
 * PathLib
 * Scikit Learn
+* * React / Node.js (for frontend)<img width="468" height="27" alt="image" src="https://github.com/user-attachments/assets/a3af204d-2525-475c-a22e-a55e457ee50d" />
+
 
 
 
@@ -18,7 +20,7 @@ Open Command Prompt as an administrator
 
 
 Step 2:
-CD into a3-website
+CD into a3-website (Navigate to the project directory)
 
 
 
@@ -78,6 +80,7 @@ If there already is a report file with the same date, the results will instead b
 Step 5:
 
 To see a detailed summary of all the results for a report file, navigate to Reports, then select which date you'd like to access.
+The reports show all predictions, confidence scores, and visual analytics.
 
 After a short delay, the Report page should show have a link for all files within the /backend/reports directory.
 
